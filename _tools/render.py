@@ -1,4 +1,5 @@
 """Convert the Keno single-page build into crawlable static pages. Run with the source HTML as argv[1] from the output directory."""
+from feelings import enhance
 import json,sys,re,html,datetime,base64
 from pathlib import Path
 E=html.escape
@@ -39,6 +40,6 @@ for j,path in enumerate(['/']+paths):
         b=b.split('<article')[0]+'<section id="archive"><div class="tag">Keno Quotes</div><h1>Motivational quotes and short stories</h1><p class="intro">From a piano tuner’s first lesson to an orchard keeper’s hardest choice, each story explores one original quote. Read about starting small, staying patient and knowing when to let go. Each entry also introduces a threatened Australian animal.</p><div id="list"></div></section></main>'+b.split('</main>')[1]
     else:b=b.replace('Behind the quote','Behind the quote · '+E(topic))
     for key,val in {'quote':'“'+q['quote']+'”','animal':E(a['name']),'sci':E(a['sci']),'fact':E(a['fact']),'count':f'{i+1:02} / {n:02}','title':E(q['title']),'date':E(q['date'])+' · '+str((len(' '.join(q['story']).split())+224)//225)+' min read','story':''.join('<p>'+p+'</p>' for p in q['story']),'take':q['takeaway'],'list':archive}.items():b=b.replace('id="'+key+'">','id="'+key+'">'+val)
-    out=Path(path[1:])/'index.html';out.parent.mkdir(parents=True,exist_ok=True);out.write_text(head+meta+b+'<script>'+js+'</script></body></html>')
+    out=Path(path[1:])/'index.html';out.parent.mkdir(parents=True,exist_ok=True);out.write_text(enhance(head+meta+b+'<script>'+js+'</script></body></html>',a['key'],home))
 Path('robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+base+'sitemap.xml\n')
 Path('sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join('<url><loc>'+base+p[1:]+'</loc></url>\n' for p in ['/']+paths)+'</urlset>')
