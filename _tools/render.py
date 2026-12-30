@@ -10,7 +10,8 @@ Q,A=data['quotes'],data['animals']; n=len(Q)
 topics={'The Unlit Kiln':'Building Trust','Two Lows a Day':'Second Chances','The Stone in Your Hand':'Getting Started','One True String':'Finding Direction','The Quiet Jar':'Perseverance','The June Drop':'Choosing Priorities',
         'The Spare Chair':'Taking the Initiative', 'The Painted Stones':'Recognising Progress',
         'Orange Twine':'Taking Responsibility', 'The Other End':'Starting Again',
-        'Lost Here First':'Learning from Mistakes'}
+        'Lost Here First':'Learning from Mistakes',
+        'The Second Handle':'Asking for Help'}
 paths=['/stories/'+re.sub('[^a-z0-9]+','-',q['title'].lower()).strip('-')+'/' for q in Q]
 assert len(set(paths))==n
 Path('images').mkdir(exist_ok=True)
