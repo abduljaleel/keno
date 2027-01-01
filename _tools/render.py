@@ -12,7 +12,8 @@ topics={'The Unlit Kiln':'Building Trust','Two Lows a Day':'Second Chances','The
         'Orange Twine':'Taking Responsibility', 'The Other End':'Starting Again',
         'Lost Here First':'Learning from Mistakes',
         'The Second Handle':'Asking for Help',
-        'The Third Step':'Overcoming Hesitation'}
+        'The Third Step':'Overcoming Hesitation',
+        'The Launch Tide':'Letting Go of Perfect'}
 paths=['/stories/'+re.sub('[^a-z0-9]+','-',q['title'].lower()).strip('-')+'/' for q in Q]
 assert len(set(paths))==n
 Path('images').mkdir(exist_ok=True)
